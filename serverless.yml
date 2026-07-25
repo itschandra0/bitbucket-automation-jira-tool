@@ -1,0 +1,31 @@
+service: jira-bitbucket-automation
+
+provider:
+  name: aws
+  runtime: nodejs18.x
+  region: us-east-1
+  environment:
+    JIRA_HOST: ${env:JIRA_HOST}
+    JIRA_USERNAME: ${env:JIRA_USERNAME}
+    JIRA_API_TOKEN: ${env:JIRA_API_TOKEN}
+    JIRA_PROJECT_KEY: ${env:JIRA_PROJECT_KEY}
+    BITBUCKET_WORKSPACE: ${env:BITBUCKET_WORKSPACE}
+    BITBUCKET_USERNAME: ${env:BITBUCKET_USERNAME}
+    BITBUCKET_APP_PASSWORD: ${env:BITBUCKET_APP_PASSWORD}
+    NODE_ENV: production
+
+functions:
+  webhook:
+    handler: src/lambda-handler.handler
+    events:
+      - httpApi:
+          path: /webhook/jira
+          method: post
+      - httpApi:
+          path: /health
+          method: get
+    timeout: 60
+    memorySize: 512
+
+plugins:
+  - serverless-offline

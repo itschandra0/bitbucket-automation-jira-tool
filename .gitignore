@@ -1,0 +1,14 @@
+node_modules/
+package-lock.json
+yarn.lock
+.env
+.env.local
+logs/
+*.log
+.vscode/
+.idea/
+.DS_Store
+dist/
+build/
+.serverless/
+coverage/
